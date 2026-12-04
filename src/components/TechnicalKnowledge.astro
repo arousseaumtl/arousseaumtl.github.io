@@ -1,0 +1,19 @@
+---
+import { technicalKnowledge } from '../data/technical-knowledge';
+---
+
+<div class="cv-skills space-y-6">
+  {
+    technicalKnowledge.map((item) => (
+      <div>
+        <h3 class="text-sm font-semibold text-fg">{item.title}</h3>
+        <p class="mt-1 text-xs leading-relaxed text-muted">{item.description}</p>
+        <ul class="mt-2.5 flex flex-wrap gap-1.5">
+          {item.tags.map((tag) => (
+            <li class="chip">{tag}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

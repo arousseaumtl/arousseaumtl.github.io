@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import JobPosition from './JobPosition.astro';
+
+const jobs = (await getCollection('jobs')).sort(
+  (a, b) => b.data.from.getTime() - a.data.from.getTime(),
+);
+const renderedJobs = await Promise.all(
+  jobs.map(async (entry) => ({ entry, content: await render(entry) })),
+);
+---
+
+<ul
+  class="cv-list relative space-y-8 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-hairline"
+>
+  {
+    renderedJobs.map(({ entry, content }, i) => (
+      <li class="group relative pl-8">
+        <span
+          aria-hidden="true"
+          class={`job-dot absolute left-0 top-[5px] h-[11px] w-[11px] rounded-full transition-transform duration-300 group-hover:scale-125 ${
+            i === 0
+              ? 'job-dot-current'
+              : 'border-2 border-accent/70 bg-canvas'
+          }`}
+        />
+        <JobPosition
+          role={entry.data.role}
+          organization={entry.data.organization}
+          orgURL={entry.data.orgURL}
+          from={entry.data.from}
+          to={entry.data.to}
+        >
+          <content.Content />
+        </JobPosition>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,16 @@
+---
+import { certifications } from '../data/certifications';
+---
+
+<div class="space-y-3">
+  {
+    certifications.map((cert) => (
+      <div class="break-inside-avoid">
+        <p class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{cert.name}</p>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400">
+          {cert.issuer} · {cert.issued}
+        </p>
+      </div>
+    ))
+  }
+</div>
